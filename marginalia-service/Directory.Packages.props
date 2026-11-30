@@ -1,7 +1,7 @@
 <Project>
   <ItemGroup>
     <!-- Web -->
-    <PackageVersion Include="Aspire.Hosting.Azure.CosmosDB" Version="13.6.4" />
+    <PackageVersion Include="Aspire.Hosting.Azure.CosmosDB" Version="17.0.0" />
     <PackageVersion Include="Aspire.Microsoft.Azure.Cosmos" Version="13.6.4" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Azure.Cosmos" Version="3.63.3" />
@@ -13,8 +13,8 @@
     <!-- CLI -->
     <PackageVersion Include="System.CommandLine" Version="2.0.14" />
     <!-- HTTP -->
-    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.15" />
     <!-- Aspire -->
     <PackageVersion Include="MessagePack" Version="2.5.307" />
     <PackageVersion Include="Aspire.AppHost.Sdk" Version="13.6.1" />
