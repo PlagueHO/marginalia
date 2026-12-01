@@ -57,7 +57,7 @@ builder.AddAzureCosmosClient("cosmos",
             settings.Credential = new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned);
         }
     },
-    configureClientOptions: (_, options) =>
+    configureClientOptions: options =>
     {
         options.UseSystemTextJsonSerializerWithOptions = new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web);
     });
