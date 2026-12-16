@@ -2,7 +2,7 @@ namespace Marginalia.Domain.Configuration;
 
 /// <summary>
 /// Configuration for the LLM endpoint. Authentication is exclusively via Entra ID
-/// (DefaultAzureCredential) through the Aspire Azure AI Inference client integration.
+/// (DefaultAzureCredential) through the Aspire Foundry project client integration.
 /// No API keys are used or accepted.
 /// </summary>
 public sealed record LlmEndpointOptions

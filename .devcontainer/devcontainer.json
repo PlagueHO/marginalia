@@ -8,9 +8,10 @@
 
   // ── Features ──────────────────────────────────────────────────────
   "features": {
-    // .NET 10 SDK (preview) — required for the service
+    // Match marginalia-service/global.json; application projects target .NET 10.
     "ghcr.io/devcontainers/features/dotnet:2": {
-      "version": "10.0",
+      "version": "11.0",
+      "additionalVersions": "10.0",
       "installUsingApt": false
     },
     // Node.js 22 LTS — required for the frontend app
@@ -47,8 +48,8 @@
   // ── Lifecycle commands ────────────────────────────────────────────
   "postCreateCommand": {
     "pnpm-setup": "corepack enable && corepack prepare pnpm@latest --activate",
-    "dotnet-workloads": "dotnet workload install aspire",
-    "dotnet-tools": "dotnet tool restore && (dotnet tool update --global aspire.cli --version 13.3.5 || dotnet tool install --global aspire.cli --version 13.3.5)",
+    "aspire-cli": "curl -fsSL https://aspire.dev/install.sh | bash -s -- --version 17.0.2",
+    "dotnet-tools": "dotnet tool restore",
     "root-deps": "pnpm install",
     "app-deps": "cd marginalia-app && pnpm install",
     "service-restore": "cd marginalia-service && dotnet restore Marginalia.slnx"

@@ -29,6 +29,7 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.x"
+          global-json-file: marginalia-service/global.json
 
       - name: Install azd
         uses: Azure/setup-azd@v2

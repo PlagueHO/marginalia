@@ -1,5 +1,8 @@
 {
-    "appHost": {
-        "path": "marginalia-service\\src\\Orchestration\\AppHost\\Marginalia.AppHost.csproj"
-    }
+  "appHost": {
+    "path": "marginalia-service\\src\\Orchestration\\AppHost\\Marginalia.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.2"
+  }
 }

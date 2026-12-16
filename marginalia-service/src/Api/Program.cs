@@ -1,8 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Azure.Core;
 using Azure.Identity;
-using Marginalia.Api.Authentication;
+using Marginalia.Api.Extensions;
 using Marginalia.Api.HealthChecks;
 using Marginalia.Api.Middleware;
 using Marginalia.Domain.Configuration;
@@ -10,7 +9,6 @@ using Marginalia.Domain.Interfaces;
 using Marginalia.Infrastructure.Repositories;
 using Marginalia.Infrastructure.Services;
 using Microsoft.Azure.Cosmos;
-using Microsoft.Extensions.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -105,31 +103,7 @@ builder.Services.AddHttpClient("foundry-llm", client =>
     options.Retry.MaxRetryAttempts = 2;
 });
 
-// Aspire Azure AI Inference integration — active when running under Aspire AppHost.
-// In non-development environments (ACA), use ManagedIdentityCredential directly
-// to avoid the same DefaultAzureCredential cold-start caching issue as Cosmos DB.
-var aiConnectionString = builder.Configuration.GetConnectionString("foundryProject");
-if (!string.IsNullOrWhiteSpace(aiConnectionString))
-{
-    var aiTokenCredential = new AiFoundryTokenCredential(
-        builder.Environment.IsDevelopment()
-            ? new DefaultAzureCredential()
-            : new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned));
-
-    builder.Services.AddSingleton<TokenCredential>(aiTokenCredential);
-
-    builder.AddAzureChatCompletionsClient("foundryProject",
-        configureSettings: settings =>
-        {
-            settings.TokenCredential = aiTokenCredential;
-        })
-        .AddChatClient("reviewer");
-    builder.Services.AddSingleton<ISuggestionService, FoundrySuggestionService>();
-}
-else
-{
-    builder.Services.AddSingleton<ISuggestionService, NoOpSuggestionService>();
-}
+builder.AddFoundrySuggestionService();
 
 // Health checks for dependency monitoring
 builder.Services.AddHealthChecks()

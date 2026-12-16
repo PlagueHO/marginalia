@@ -6,21 +6,35 @@ Get Marginalia running locally using .NET Aspire. Aspire orchestrates all servic
 
 ## Prerequisites
 
-### .NET SDK 10.0
+### .NET SDKs
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later.
+Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
+selected by `marginalia-service/global.json`. Also install the
+[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), which supplies
+the .NET 10 and ASP.NET Core runtimes used by the application.
 
 ```bash
-dotnet --version
-# Expected: 10.0.x or later
+dotnet --list-sdks
+dotnet --list-runtimes
+# Expected: SDK 11.0.100 or a compatible feature release, plus .NET 10 runtimes.
 ```
 
 ### Aspire CLI
 
-Install the Aspire CLI as a .NET global tool:
+Install [Aspire CLI 17.0.2](https://aspire.dev/get-started/install-cli/) with its
+orchestration bundle. The legacy Aspire workload is not required.
+
+On Windows, use PowerShell:
+
+```powershell
+Invoke-WebRequest https://aspire.dev/install.ps1 -OutFile aspire-install.ps1
+.\aspire-install.ps1 -Version 17.0.2
+```
+
+On Linux or macOS:
 
 ```bash
-dotnet tool install --global Microsoft.Aspire.Cli --prerelease
+curl -fsSL https://aspire.dev/install.sh | bash -s -- --version 17.0.2
 ```
 
 Verify the installation:
@@ -28,6 +42,18 @@ Verify the installation:
 ```bash
 aspire --version
 ```
+
+The repository pins Aspire 17.0.2 in `aspire.config.json`.
+Foundry hosting and the Foundry project OpenAI client use the matching preview
+packages because these integrations do not have a stable release.
+The API uses `AddAzureProjectOpenAIClient("foundryProject")` with the `reviewer`
+deployment. Local credentials and deployed managed identity remain supported.
+Message-content telemetry is disabled.
+
+### Docker
+
+Start [Docker Desktop](https://www.docker.com/products/docker-desktop/) with
+Linux containers before you start Aspire. The local Cosmos DB emulator needs it.
 
 ### Node.js and pnpm
 
@@ -62,6 +88,9 @@ cd marginalia
 
 Aspire provisions Azure AI Foundry resources automatically on first run. Authenticate and provide subscription settings via [dotnet user secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) so values stay out of source control.
 
+Provisioning and model use can incur Azure charges. Confirm the subscription,
+resource limits, model capacity, and budget before startup.
+
 ```bash
 # Sign in to Azure CLI for the target tenant
 az login --tenant <tenant-id>
@@ -89,11 +118,10 @@ Ensure all three keys are set:
 
 ## 3. Run the app
 
-From the repository root, start Aspire:
+From the repository root, start Aspire with isolated ports:
 
 ```bash
-cd marginalia-service/src/Orchestration/AppHost
-aspire run
+aspire run --isolated
 ```
 
 Aspire will:
@@ -107,21 +135,18 @@ Aspire will:
 
 First run takes several minutes while Azure AI Foundry resources are provisioned. Subsequent runs are much faster.
 
-### Default ports
+### Resource URLs
 
-| Service           | URL                         |
-| ----------------- | --------------------------- |
-| Aspire Dashboard  | `https://localhost:17280`   |
-| API (HTTP)        | `http://localhost:5279`     |
-| API (HTTPS)       | `https://localhost:7022`    |
-| Frontend (Vite)   | `http://localhost:5173`     |
+Isolated runs use dynamic ports. Read the dashboard URL from the terminal.
+Use the current `api` and `frontend` resource URLs from that dashboard.
+Do not reuse URLs from an earlier run or another worktree.
 
 ## 4. First usage walkthrough
 
-1. **Open the Aspire Dashboard** — the URL is shown in the terminal output when Aspire starts (typically `https://localhost:17280`).
-1. **Find the frontend URL** — in the dashboard, locate the `frontend` resource and click its endpoint link (default: `http://localhost:5173`).
+1. **Open the Aspire Dashboard**. Use the URL from the current terminal output.
+1. **Find the frontend URL**. Locate the `frontend` resource and open its current endpoint link.
 1. **Upload a document** — upload a `.docx` file or paste text directly into the editor.
-1. **Configure AI model settings** — if you're not using the Aspire-provisioned model, update your endpoint and API key in the UI.
+1. **Check AI model settings**. Confirm that the Foundry project and `reviewer` deployment are configured. Authentication uses Microsoft Entra ID, not an API key.
 1. **Click "Analyze"** — Marginalia sends your text to the AI model and returns suggestions for improving your narrative flow.
 
 ## Model configuration
@@ -206,7 +231,7 @@ The secret flows through the workflow chain: `continuous-delivery.yml` → `depl
 
 ```bash
 cd marginalia-service
-dotnet test Marginalia.slnx
+dotnet test --solution Marginalia.slnx --filter TestCategory=Unit --ignore-exit-code 8
 ```
 
 ### Frontend
@@ -220,11 +245,13 @@ pnpm test
 
 | Symptom | Fix |
 | --- | --- |
-| `aspire` command not found | Install with `dotnet tool install --global Microsoft.Aspire.Cli --prerelease` |
+| `aspire` command not found | Install Aspire CLI 17.0.2 with the official installation script. Restart the terminal to reload `PATH`. |
+| Selected .NET SDK cannot start | Install the SDK selected by `marginalia-service/global.json`, including its runtime. Keep the .NET 10 application runtimes installed. |
+| Cosmos DB emulator cannot start | Start Docker Desktop with Linux containers and confirm that `docker info` succeeds. |
 | Azure provisioning fails with quota error | Ensure your subscription has `gpt-6-luna` GlobalStandard quota in `swedencentral`. Try a different region by setting `Azure__Location` in launchSettings. |
 | `pnpm: command not found` | Run `corepack enable && corepack prepare pnpm@latest --activate` |
 | Frontend shows connection errors | Ensure the API is running — check the Aspire Dashboard for service health. The frontend waits for the API via `WaitFor`. |
-| Port conflicts | Another process is using the default ports. Stop conflicting processes or update `launchSettings.json` in the AppHost and API projects. |
+| Port conflicts | Use `aspire run --isolated` and open the current resource URLs. Do not stop another worktree's processes. |
 | `Azure:SubscriptionId` not set | Set user secrets as described in step 2. Aspire needs these to provision AI Foundry resources. |
 
 ## Next steps
