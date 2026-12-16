@@ -34,9 +34,10 @@ For full setup instructions, see [docs/QUICKSTART-LOCAL.md](docs/QUICKSTART-LOCA
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) for `marginalia-service/global.json`, plus the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for the application runtime
 - [Node.js 22+](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
-- [.NET Aspire workload](https://learn.microsoft.com/dotnet/aspire/) — `dotnet workload install aspire`
+- [Aspire CLI 17.0.2](https://aspire.dev/get-started/install-cli/) with its orchestration bundle. The legacy Aspire workload is not required.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Linux containers running for the local Cosmos DB emulator
 - [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) with an Azure account (free tier works)
 
 ### Run Locally
@@ -45,10 +46,10 @@ For full setup instructions, see [docs/QUICKSTART-LOCAL.md](docs/QUICKSTART-LOCA
 git clone https://github.com/PlagueHO/marginalia.git
 cd marginalia
 az login
-aspire run
+aspire run --isolated
 ```
 
-Aspire provisions a local Cosmos DB emulator and connects to your AI Foundry endpoint, then starts the backend API and Vite dev server. Open the `frontend` resource URL in the Aspire dashboard to begin editing.
+Aspire starts a local Cosmos DB emulator and provisions the configured Foundry account, project, and model deployment in Azure. This can create billable resources. Configure your Azure credentials and resource limits before startup. Then open the current `frontend` resource URL in the Aspire dashboard.
 
 When running multiple worktrees, use `aspire run --isolated` to avoid fixed-port conflicts. The Copilot app and VS Code `aspire: run` scripts use this mode. Ports change between isolated runs, so reopen the current `frontend` URL rather than reusing an old preview. To leave Aspire running after the terminal command exits, use `aspire run --isolated --detach`.
 

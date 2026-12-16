@@ -11,7 +11,8 @@ Use these defaults when setting up your environment:
 
 * Node.js 22 LTS
 * pnpm 10+
-* .NET 10 SDK
+* .NET 11 SDK selected by `marginalia-service/global.json`, plus the .NET 10 SDK for application runtimes
+* [Aspire CLI 17.0.2](https://aspire.dev/get-started/install-cli/)
 * Docker Desktop
 
 ## Local Setup
@@ -30,11 +31,11 @@ dotnet restore Marginalia.slnx
 
 ## Development Workflows
 
-Run the full stack locally with Aspire:
+Run the full stack locally with isolated Aspire ports. Startup can provision
+billable Azure resources. Check the subscription and resource limits first.
 
 ```powershell
-cd marginalia-service
-dotnet run --project src/Orchestration/AppHost/Marginalia.AppHost.csproj
+aspire run --isolated
 ```
 
 Run frontend-only development:

@@ -24,10 +24,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup .NET 10
+      - name: Setup build SDK and .NET 10 runtime
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
+          global-json-file: marginalia-service/global.json
 
       - name: Cache NuGet packages
         uses: actions/cache@v6
@@ -58,10 +59,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup .NET 10
+      - name: Setup build SDK and .NET 10 runtime
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
+          global-json-file: marginalia-service/global.json
 
       - name: Cache NuGet packages
         uses: actions/cache@v6
@@ -152,10 +154,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Setup .NET 10
+      - name: Setup build SDK and .NET 10 runtime
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
+          global-json-file: marginalia-service/global.json
 
       - name: Cache NuGet packages
         uses: actions/cache@v6

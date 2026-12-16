@@ -13,7 +13,7 @@ namespace Marginalia.Infrastructure.Services;
 
 /// <summary>
 /// Calls Microsoft Foundry Models endpoint for text analysis and editorial suggestions.
-/// Requires IChatClient registered via Aspire Azure AI Inference with DefaultAzureCredential.
+/// Requires IChatClient registered through the Aspire Foundry project integration.
 /// </summary>
 public sealed class FoundrySuggestionService : ISuggestionService
 {

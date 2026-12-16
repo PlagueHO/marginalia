@@ -55,4 +55,28 @@ public class AppHostTests
             .Should()
             .BeTrue("the AppHost should define a 'frontend' resource");
     }
+
+    [TestMethod]
+    [TestCategory("Unit")]
+    public async Task ResourceDependencies_ShouldPreserveFoundryAccessAndStartupOrder()
+    {
+        var builder = await DistributedApplicationTestingBuilder
+            .CreateAsync<Projects.Marginalia_AppHost>();
+
+        await using var app = await builder.BuildAsync();
+        var model = app.Services.GetRequiredService<DistributedApplicationModel>();
+        var api = model.Resources.Single(resource => resource.Name == "api");
+        var frontend = model.Resources.Single(resource => resource.Name == "frontend");
+
+        api.Annotations.OfType<ResourceRelationshipAnnotation>()
+            .Where(relationship => relationship.Type == "Reference")
+            .Select(relationship => relationship.Resource.Name)
+            .Should().Contain(["foundry", "foundryProject", "reviewer", "cosmos", "documents", "sessions"]);
+        api.Annotations.OfType<WaitAnnotation>()
+            .Select(wait => wait.Resource.Name)
+            .Should().Contain(["reviewer", "cosmos"]);
+        frontend.Annotations.OfType<WaitAnnotation>()
+            .Select(wait => wait.Resource.Name)
+            .Should().Contain("api");
+    }
 }

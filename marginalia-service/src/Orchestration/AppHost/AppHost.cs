@@ -37,6 +37,7 @@ var documentsContainer = cosmosDb.AddContainer("documents", "/userId");
 var sessionsContainer = cosmosDb.AddContainer("sessions", "/userId");
 
 var apiService = builder.AddDotnetProject("api", "../../Api/Marginalia.Api.csproj")
+    .WithReference(foundry)
     .WithReference(foundryProject)
     .WithReference(reviewerDeployment)
     .WithReference(cosmos)

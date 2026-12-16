@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Updated Aspire to 17.0.2, including the matching Foundry preview integrations.
+- Replaced the deprecated AppHost SDK and discontinued AI Inference client with
+  the standard .NET SDK and Foundry project OpenAI integration.
+- Updated Aspire CLI setup and isolated-start instructions. CI and the dev
+  container now install the SDK selected by `global.json` alongside .NET 10.
 - Aligned Dependabot version updates with the shared monthly maintenance policy
   while keeping security updates event-driven.
 
