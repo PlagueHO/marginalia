@@ -61,6 +61,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      - name: Install Aspire CLI for C# autobuild
+        if: matrix.language == 'csharp'
+        shell: bash
+        run: |
+          curl -fsSL https://aspire.dev/install.sh | bash -s -- --version 17.0.2 --skip-path
+          echo "$HOME/.aspire/bin" >> "$GITHUB_PATH"
+          "$HOME/.aspire/bin/aspire" --version
+
       # Add any setup steps before running the `github/codeql-action/init` action.
       # This includes steps like installing compilers or runtimes (`actions/setup-node`
       # or others). This is typically only required for manual builds.

@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Aligned Dependabot version updates with the shared monthly maintenance policy
   while keeping security updates event-driven.
 
+### Fixed
+
+- Installed the pinned Aspire CLI in C# CodeQL autobuild so Aspire 17.0.2 can
+  resolve its required orchestration bundle.
+
 ## [1.3.1] - 2026-06-06
 
 ### Changed
