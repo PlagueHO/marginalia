@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Updated Azure Verified Modules: Virtual Network 0.11.0, Log Analytics Workspace
+  0.16.2, Private Endpoint 0.12.2, Cosmos DB Account 0.21.2, Container Apps
+  Environment 0.17.1, and Container App 0.23.1. Existing deployment parameters
+  remain unchanged.
 - Updated Aspire to 17.0.2, including the matching Foundry preview integrations.
 - Replaced the deprecated AppHost SDK and discontinued AI Inference client with
   the standard .NET SDK and Foundry project OpenAI integration.
