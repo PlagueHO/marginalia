@@ -2,6 +2,7 @@
   "name": "marginalia",
   "version": "1.1.5",
   "private": true,
+  "packageManager": "pnpm@10.34.10",
   "type": "module",
   "scripts": {
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#marginalia-app\" \"#marginalia-service\"",
@@ -10,6 +11,14 @@
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.24.2"
+  },
+  "overrides": {
+    "katex": "^0.18.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "katex": "^0.18.2"
+    }
   },
   "description": "Marginalia - Document analysis and annotation web application",
   "repository": {

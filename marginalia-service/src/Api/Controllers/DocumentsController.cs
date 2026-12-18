@@ -1,3 +1,4 @@
+using Marginalia.Api.Authorization;
 using Marginalia.Domain.Interfaces;
 using Marginalia.Domain.Models;
 using Marginalia.Infrastructure.Services;
@@ -535,6 +536,7 @@ public sealed class DocumentsController : ControllerBase
     /// Delete a document by ID.
     /// </summary>
     [HttpDelete("{id}")]
+    [AccessCodeAuthorization]
     public async Task<IActionResult> Delete(string id, CancellationToken cancellationToken)
     {
         var userId = GetUserId(Request);

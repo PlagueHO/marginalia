@@ -14,6 +14,9 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   set-build-variables:
     name: Set Build Variables
@@ -38,7 +41,6 @@ jobs:
     uses: ./.github/workflows/build-frontend-app.yml
     permissions:
       contents: read
-      checks: write
       pull-requests: write
 
   publish-backend-service:

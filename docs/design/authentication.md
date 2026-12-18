@@ -53,6 +53,12 @@ Access Code mode adds a lightweight password gate to a single-user deployment. W
 1. Every API request includes the code in the `X-Access-Code` header.
 1. The backend `AccessCodeMiddleware` validates the header using constant-time comparison and returns `401 Unauthorized` if the code is missing or incorrect.
 
+Document deletion also has an MVC authorization filter. The filter uses the same
+access-code check as the middleware. It permits anonymous access when no code is
+configured and rejects a missing or incorrect code when protection is enabled.
+Document lookup remains limited to the user partition selected by `X-User-Id`,
+with `_anonymous` as the fallback.
+
 Health and status endpoints (`/health`, `/alive`, `/api/config/access-status`) are exempt from the check and always accessible.
 
 The user identity remains `_anonymous` — this mode protects access to a single-user instance, it does not support multiple users.

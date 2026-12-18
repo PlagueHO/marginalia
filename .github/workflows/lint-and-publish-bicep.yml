@@ -3,6 +3,9 @@ name: Lint and Publish Bicep
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   build-armtemplates:
     name: Lint and Publish Bicep
