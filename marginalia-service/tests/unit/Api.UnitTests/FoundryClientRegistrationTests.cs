@@ -76,13 +76,10 @@ public sealed class FoundryClientRegistrationTests
         {
             EnvironmentName = environment,
         });
-        if (projectConnectionString is not null)
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {
-            builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
-            {
-                ["ConnectionStrings:foundryProject"] = projectConnectionString,
-            });
-        }
+            ["ConnectionStrings:foundryProject"] = projectConnectionString,
+        });
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?> { ["FOUNDRY_MODEL_NAME"] = modelName });
         builder.Services.AddOptions<LlmEndpointOptions>();
         builder.Services.AddHttpClient();
