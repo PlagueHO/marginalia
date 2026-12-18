@@ -136,9 +136,10 @@ Your signed-in Azure identity must already have model access.
 Analysis uses the existing model and can incur usage charges.
 Publishing and production model selection remain unchanged.
 
-Remove `ConnectionStrings__foundryProject` from the shell environment to return
-to the provisioning workflow below. These values can also be set in AppHost
-user secrets. Do not put credentials in the connection string.
+Remove `ConnectionStrings__foundryProject` from the shell environment, or set it
+to an empty or whitespace-only value, to return to the provisioning workflow
+below. These values can also be set in AppHost user secrets. Do not put
+credentials in the connection string.
 
 ### Provision Foundry resources
 

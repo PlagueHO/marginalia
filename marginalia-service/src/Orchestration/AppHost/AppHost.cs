@@ -21,7 +21,7 @@ var apiService = builder.AddDotnetProject("api", "../../Api/Marginalia.Api.cspro
     .WithEnvironment("AZURE_TENANT_ID", builder.Configuration["Azure:TenantId"] ?? "");
 
 if (builder.ExecutionContext.IsRunMode &&
-    builder.Configuration["ConnectionStrings:foundryProject"] is not null)
+    !string.IsNullOrWhiteSpace(builder.Configuration["ConnectionStrings:foundryProject"]))
 {
     apiService.WithReference(builder.AddConnectionString("foundryProject"))
         .WithEnvironment("FOUNDRY_MODEL_NAME", builder.Configuration["FOUNDRY_MODEL_NAME"] ?? "reviewer");

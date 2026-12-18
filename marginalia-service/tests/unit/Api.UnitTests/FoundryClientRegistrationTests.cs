@@ -58,26 +58,32 @@ public sealed class FoundryClientRegistrationTests
     }
 
     [TestMethod]
-    public void MissingProject_ShouldPreserveNoOpSuggestionService()
+    [DataRow(null)]
+    [DataRow("")]
+    [DataRow("   ")]
+    public void MissingProject_ShouldPreserveNoOpSuggestionService(string? connectionString)
     {
-        using var host = CreateHost("Development", "");
+        using var host = CreateHost("Development", connectionString);
 
         host.Services.GetService<IChatClient>().Should().BeNull();
         host.Services.GetRequiredService<ISuggestionService>()
             .Should().BeOfType<NoOpSuggestionService>();
     }
 
-    private static IHost CreateHost(string environment, string projectConnectionString, string? modelName = null)
+    private static IHost CreateHost(string environment, string? projectConnectionString, string? modelName = null)
     {
         var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
         {
             EnvironmentName = environment,
         });
-        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+        if (projectConnectionString is not null)
         {
-            ["ConnectionStrings:foundryProject"] = projectConnectionString,
-            ["FOUNDRY_MODEL_NAME"] = modelName,
-        });
+            builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:foundryProject"] = projectConnectionString,
+            });
+        }
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?> { ["FOUNDRY_MODEL_NAME"] = modelName });
         builder.Services.AddOptions<LlmEndpointOptions>();
         builder.Services.AddHttpClient();
         builder.AddFoundrySuggestionService();
