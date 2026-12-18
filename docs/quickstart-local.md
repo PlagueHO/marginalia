@@ -118,6 +118,30 @@ Ensure all three keys are set:
 
 ## 3. Run the app
 
+### Use an existing Foundry project without provisioning
+
+To skip Foundry account, project, and model provisioning during local runs,
+set the project's connection string before startup. The existing model deployment
+defaults to `reviewer`. Set `FOUNDRY_MODEL_NAME` to use another existing deployment.
+
+```powershell
+$env:ConnectionStrings__foundryProject = "Endpoint=https://<account>.services.ai.azure.com/api/projects/<project>"
+$env:FOUNDRY_MODEL_NAME = "<existing-deployment-name>"
+aspire run --isolated
+```
+
+This mode still uses the local Cosmos DB emulator and requires Docker.
+It makes no Foundry provisioning or role-assignment changes.
+Your signed-in Azure identity must already have model access.
+Analysis uses the existing model and can incur usage charges.
+Publishing and production model selection remain unchanged.
+
+Remove `ConnectionStrings__foundryProject` from the shell environment to return
+to the provisioning workflow below. These values can also be set in AppHost
+user secrets. Do not put credentials in the connection string.
+
+### Provision Foundry resources
+
 From the repository root, start Aspire with isolated ports:
 
 ```bash

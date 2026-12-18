@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Added a local-only Foundry connection-string option that skips Azure
+  provisioning and supports an existing model deployment through `FOUNDRY_MODEL_NAME`.
 - Updated Azure Verified Modules: Virtual Network 0.11.0, Log Analytics Workspace
   0.16.2, Private Endpoint 0.12.2, Cosmos DB Account 0.21.2, Container Apps
   Environment 0.17.1, and Container App 0.23.1. Existing deployment parameters
@@ -25,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Installed the pinned Aspire CLI in C# CodeQL autobuild so Aspire 17.0.2 can
   resolve its required orchestration bundle.
+- Removed mirror-specific tarball URLs from the documentation lockfile so
+  dependency restoration works with the default package registry.
 
 ## [1.3.1] - 2026-06-06
 

@@ -33,6 +33,8 @@ dotnet restore Marginalia.slnx
 
 Run the full stack locally with isolated Aspire ports. Startup can provision
 billable Azure resources. Check the subscription and resource limits first.
+To use an existing Foundry project without provisioning, follow the
+[existing-project setup](docs/quickstart-local.md#use-an-existing-foundry-project-without-provisioning).
 
 ```powershell
 aspire run --isolated

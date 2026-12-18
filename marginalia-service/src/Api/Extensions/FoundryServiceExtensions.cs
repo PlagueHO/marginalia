@@ -23,13 +23,16 @@ public static class FoundryServiceExtensions
                 : new ManagedIdentityCredential(ManagedIdentityId.SystemAssigned));
 
         builder.Services.AddSingleton<TokenCredential>(credential);
+        var deploymentName = builder.Environment.IsDevelopment()
+            ? builder.Configuration["FOUNDRY_MODEL_NAME"] ?? "reviewer"
+            : "reviewer";
         builder.AddAzureProjectOpenAIClient("foundryProject",
             configureSettings: settings =>
             {
                 settings.Credential = credential;
                 settings.EnableSensitiveTelemetryData = false;
             })
-            .AddChatClient("reviewer");
+            .AddChatClient(deploymentName);
         builder.Services.AddSingleton<ISuggestionService, FoundrySuggestionService>();
     }
 }
