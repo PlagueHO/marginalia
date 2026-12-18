@@ -43,6 +43,21 @@ public sealed class FoundryClientRegistrationTests
     }
 
     [TestMethod]
+    [DataRow("Development", "gpt-5.4-mini")]
+    [DataRow("Production", "reviewer")]
+    public void ModelOverride_ShouldApplyOnlyInDevelopment(string environment, string expectedModel)
+    {
+        using var host = CreateHost(environment,
+            "Endpoint=https://test.services.ai.azure.com/api/projects/test-project?api-version=2025-11-15-preview",
+            "gpt-5.4-mini");
+
+        var metadata = host.Services.GetRequiredService<IChatClient>().GetService<ChatClientMetadata>();
+
+        metadata.Should().NotBeNull();
+        metadata.DefaultModelId.Should().Be(expectedModel);
+    }
+
+    [TestMethod]
     public void MissingProject_ShouldPreserveNoOpSuggestionService()
     {
         using var host = CreateHost("Development", "");
@@ -52,7 +67,7 @@ public sealed class FoundryClientRegistrationTests
             .Should().BeOfType<NoOpSuggestionService>();
     }
 
-    private static IHost CreateHost(string environment, string projectConnectionString)
+    private static IHost CreateHost(string environment, string projectConnectionString, string? modelName = null)
     {
         var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
         {
@@ -61,6 +76,7 @@ public sealed class FoundryClientRegistrationTests
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {
             ["ConnectionStrings:foundryProject"] = projectConnectionString,
+            ["FOUNDRY_MODEL_NAME"] = modelName,
         });
         builder.Services.AddOptions<LlmEndpointOptions>();
         builder.Services.AddHttpClient();

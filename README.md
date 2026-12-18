@@ -51,6 +51,8 @@ aspire run --isolated
 
 Aspire starts a local Cosmos DB emulator and provisions the configured Foundry account, project, and model deployment in Azure. This can create billable resources. Configure your Azure credentials and resource limits before startup. Then open the current `frontend` resource URL in the Aspire dashboard.
 
+To use an existing Foundry project without provisioning, set `ConnectionStrings__foundryProject` before startup. Set `FOUNDRY_MODEL_NAME` to its existing deployment name if it is not `reviewer`. See the [existing-project setup](docs/quickstart-local.md#use-an-existing-foundry-project-without-provisioning). Model use can still incur charges.
+
 When running multiple worktrees, use `aspire run --isolated` to avoid fixed-port conflicts. The Copilot app and VS Code `aspire: run` scripts use this mode. Ports change between isolated runs, so reopen the current `frontend` URL rather than reusing an old preview. To leave Aspire running after the terminal command exits, use `aspire run --isolated --detach`.
 
 For troubleshooting, credential configuration, and model overrides, see [Local Development](docs/QUICKSTART-LOCAL.md).
