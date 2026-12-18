@@ -26,6 +26,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Updated vulnerable npm dependency graphs and removed stale subproject entries
+  from the root lockfile. Kept the npm and pnpm tooling lockfiles in sync.
+- Pinned pnpm 10.34.10 in the package manifests so local installs honor the
+  security overrides and use the same pnpm major version as CI.
+- Pinned affected third-party GitHub Actions to commit SHAs and set explicit,
+  limited workflow permissions without changing the production release gate.
+- Added an explicit document-deletion authorization filter that shares the
+  access-code check with the middleware and preserves anonymous mode.
+- Overrode VitePress 1.6.4's Vite dependency with patched Vite 6.4.6. Remove this
+  docs-only override when a stable VitePress release supports a patched Vite
+  version directly.
 - Installed the pinned Aspire CLI in C# CodeQL autobuild so Aspire 17.0.2 can
   resolve its required orchestration bundle.
 - Removed mirror-specific tarball URLs from the documentation lockfile so

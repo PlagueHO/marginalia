@@ -5,13 +5,14 @@ on:
 
 permissions:
   contents: read
-  checks: write
-  pull-requests: write
 
 jobs:
   build-frontend-app:
     name: Build Frontend App
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     defaults:
       run:
         working-directory: marginalia-app
@@ -20,9 +21,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          package_json_file: marginalia-app/package.json
           run_install: false
 
       - name: Set up Node.js
@@ -54,7 +55,7 @@ jobs:
 
       - name: Add Coverage PR Comment
         if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]' && always()
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
           recreate: true
           path: marginalia-app/TestResults/CoverageReport/SummaryGithub.md

@@ -7,6 +7,9 @@ on:
         description: The build version
         value: ${{ jobs.set-build-variables.outputs.build_version }}
 
+permissions:
+  contents: read
+
 jobs:
   set-build-variables:
     name: Set build variables
@@ -24,13 +27,13 @@ jobs:
           fetch-depth: 0
 
       - name: Install GitVersion
-        uses: gittools/actions/gitversion/setup@v5.0.0
+        uses: gittools/actions/gitversion/setup@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
           versionSpec: "6.3.x"
 
       - name: Determine Version
         id: build_version
-        uses: gittools/actions/gitversion/execute@v5.0.0
+        uses: gittools/actions/gitversion/execute@389fe43e6b0189b98c40c43553070ac029304635 # v5.0.0
         with:
           configFilePath: GitVersion.yml
 

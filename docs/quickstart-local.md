@@ -57,13 +57,17 @@ Linux containers before you start Aspire. The local Cosmos DB emulator needs it.
 
 ### Node.js and pnpm
 
-Install [Node.js 22 LTS](https://nodejs.org/) or later, then enable pnpm:
+Install [Node.js 22 LTS](https://nodejs.org/) or later, then enable the repository's pinned pnpm version:
 
 ```bash
 corepack enable
-corepack prepare pnpm@latest --activate
+corepack prepare pnpm@10.34.10 --activate
 pnpm --version
 ```
+
+The package manifests pin pnpm 10.34.10 to match CI and preserve the security
+overrides. Later pnpm versions moved override settings out of `package.json`.
+Do not regenerate the lockfiles with a version that ignores those settings.
 
 ### Azure CLI
 
@@ -274,7 +278,7 @@ pnpm test
 | Selected .NET SDK cannot start | Install the SDK selected by `marginalia-service/global.json`, including its runtime. Keep the .NET 10 application runtimes installed. |
 | Cosmos DB emulator cannot start | Start Docker Desktop with Linux containers and confirm that `docker info` succeeds. |
 | Azure provisioning fails with quota error | Ensure your subscription has `gpt-6-luna` GlobalStandard quota in `swedencentral`. Try a different region by setting `Azure__Location` in launchSettings. |
-| `pnpm: command not found` | Run `corepack enable && corepack prepare pnpm@latest --activate` |
+| `pnpm: command not found` | Run `corepack enable && corepack prepare pnpm@10.34.10 --activate` |
 | Frontend shows connection errors | Ensure the API is running — check the Aspire Dashboard for service health. The frontend waits for the API via `WaitFor`. |
 | Port conflicts | Use `aspire run --isolated` and open the current resource URLs. Do not stop another worktree's processes. |
 | `Azure:SubscriptionId` not set | Set user secrets as described in step 2. Aspire needs these to provision AI Foundry resources. |

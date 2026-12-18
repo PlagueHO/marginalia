@@ -3,6 +3,9 @@ name: Lint Markdown
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: Lint Markdown
@@ -17,9 +20,9 @@ jobs:
           node-version: '22'
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 10
+          package_json_file: package.json
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

@@ -1,6 +1,5 @@
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
+using Marginalia.Api.Authorization;
 using Marginalia.Domain.Configuration;
 using Microsoft.Extensions.Options;
 
@@ -49,9 +48,7 @@ public sealed class AccessCodeMiddleware
             return;
         }
 
-        // Validate the X-Access-Code header
-        var providedCode = context.Request.Headers["X-Access-Code"].ToString();
-        if (string.IsNullOrEmpty(providedCode) || !FixedTimeEquals(accessCode, providedCode))
+        if (!AccessCodeAuthorization.IsAuthorized(context.Request, accessCode))
         {
             _logger.LogWarning("Access code validation failed for protected endpoint.");
 
@@ -77,12 +74,5 @@ public sealed class AccessCodeMiddleware
         }
 
         return false;
-    }
-
-    private static bool FixedTimeEquals(string expected, string actual)
-    {
-        var expectedBytes = Encoding.UTF8.GetBytes(expected);
-        var actualBytes = Encoding.UTF8.GetBytes(actual);
-        return CryptographicOperations.FixedTimeEquals(expectedBytes, actualBytes);
     }
 }
