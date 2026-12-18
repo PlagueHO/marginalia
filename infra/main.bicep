@@ -104,7 +104,7 @@ module rg 'br/public:avm/res/resources/resource-group:0.4.4' = {
 
 // --------- NETWORKING RESOURCES ---------
 // Virtual Network with subnets for Container Apps Environment and Private Endpoints
-module virtualNetwork 'br/public:avm/res/network/virtual-network:0.10.2' = {
+module virtualNetwork 'br/public:avm/res/network/virtual-network:0.11.0' = {
   name: 'virtual-network-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -191,7 +191,7 @@ module openAiPrivateDnsZone 'br/public:avm/res/network/private-dns-zone:0.8.1' =
 }
 
 // --------- MONITORING RESOURCES ---------
-module logAnalyticsWorkspace 'br/public:avm/res/operational-insights/workspace:0.16.1' = {
+module logAnalyticsWorkspace 'br/public:avm/res/operational-insights/workspace:0.16.2' = {
   name: 'log-analytics-workspace-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -324,7 +324,7 @@ module foundryRoleAssignments './core/security/role_foundry.bicep' = {
 
 // Private Endpoint for Foundry — created as a separate deployment after the foundryService module
 // completes to avoid a race condition where the account is still in "Accepted" state.
-module foundryPrivateEndpoint 'br/public:avm/res/network/private-endpoint:0.12.1' = {
+module foundryPrivateEndpoint 'br/public:avm/res/network/private-endpoint:0.12.2' = {
   name: 'foundry-private-endpoint-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -360,7 +360,7 @@ module foundryPrivateEndpoint 'br/public:avm/res/network/private-endpoint:0.12.1
 }
 
 // --------- COSMOS DB (SERVERLESS) ---------
-module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.1' = {
+module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.2' = {
   name: 'cosmos-db-account-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -432,7 +432,7 @@ module cosmosDbAccount 'br/public:avm/res/document-db/database-account:0.21.1' =
 }
 
 // --------- CONTAINER APPS ENVIRONMENT ---------
-module containerAppsEnvironment 'br/public:avm/res/app/managed-environment:0.16.0' = {
+module containerAppsEnvironment 'br/public:avm/res/app/managed-environment:0.17.1' = {
   name: 'container-apps-environment-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
@@ -469,7 +469,7 @@ module aspireDashboard 'aspire-dashboard.bicep' = {
 }
 
 // --------- CONTAINER APP (marginalia-service — .NET backend API) ---------
-module containerApp 'br/public:avm/res/app/container-app:0.23.0' = {
+module containerApp 'br/public:avm/res/app/container-app:0.23.1' = {
   name: 'container-app-api-deployment-${resourceToken}'
   scope: resourceGroup(resourceGroupName)
   dependsOn: [
