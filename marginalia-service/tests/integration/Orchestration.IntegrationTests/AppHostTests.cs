@@ -1,4 +1,5 @@
 using Aspire.Hosting.Azure;
+using Microsoft.Extensions.Configuration;
 
 namespace Marginalia.Orchestration.IntegrationTests;
 
@@ -10,8 +11,7 @@ public class AppHostTests
     [TestCategory("Unit")]
     public async Task FoundryResource_ShouldPreserveExistingSubdomainNaming()
     {
-        var builder = await DistributedApplicationTestingBuilder
-            .CreateAsync<Projects.Marginalia_AppHost>();
+        var builder = await CreateAppHostBuilderAsync();
 
         await using var app = await builder.BuildAsync();
 
@@ -27,8 +27,7 @@ public class AppHostTests
     [TestMethod]
     public async Task ApiResource_ShouldExist()
     {
-        var builder = await DistributedApplicationTestingBuilder
-            .CreateAsync<Projects.Marginalia_AppHost>();
+        var builder = await CreateAppHostBuilderAsync();
 
         await using var app = await builder.BuildAsync();
 
@@ -43,8 +42,7 @@ public class AppHostTests
     [TestMethod]
     public async Task FrontendResource_ShouldExist()
     {
-        var builder = await DistributedApplicationTestingBuilder
-            .CreateAsync<Projects.Marginalia_AppHost>();
+        var builder = await CreateAppHostBuilderAsync();
 
         await using var app = await builder.BuildAsync();
 
@@ -87,15 +85,19 @@ public class AppHostTests
     [DataRow("   ")]
     public async Task ResourceDependencies_ShouldPreserveFoundryAccessAndStartupOrder(string? connectionString)
     {
-        string[] args = connectionString is null ? [] : [$"--ConnectionStrings:foundryProject={connectionString}"];
-        var builder = await DistributedApplicationTestingBuilder
-            .CreateAsync<Projects.Marginalia_AppHost>(args);
+        var builder = await CreateAppHostBuilderAsync(connectionString);
 
         await using var app = await builder.BuildAsync();
         var model = app.Services.GetRequiredService<DistributedApplicationModel>();
         var api = model.Resources.Single(resource => resource.Name == "api");
         var frontend = model.Resources.Single(resource => resource.Name == "frontend");
 
+        builder.Configuration["ConnectionStrings:foundryProject"].Should().Be(connectionString);
+        if (connectionString is null)
+        {
+            builder.Configuration.GetSection("ConnectionStrings").GetChildren()
+                .Should().NotContain(section => section.Key == "foundryProject");
+        }
         model.Resources.Should().Contain(resource => resource.Name == "foundryProject");
         model.Resources.Should().Contain(resource => resource.Name == "reviewer");
         model.Resources.OfType<ParameterResource>().Should().NotContain(resource => resource.Name == "foundryProject");
@@ -109,5 +111,22 @@ public class AppHostTests
         frontend.Annotations.OfType<WaitAnnotation>()
             .Select(wait => wait.Resource.Name)
             .Should().Contain("api");
+    }
+
+    private static Task<IDistributedApplicationTestingBuilder> CreateAppHostBuilderAsync(string? connectionString = null)
+    {
+        return DistributedApplicationTestingBuilder.CreateAsync<Projects.Marginalia_AppHost>([], (_, hostSettings) =>
+        {
+            // Disable defaults before the AppHost executes so ambient connection strings cannot select another graph.
+            hostSettings.DisableDefaults = true;
+            if (connectionString is not null)
+            {
+                hostSettings.Configuration = new ConfigurationManager();
+                hostSettings.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["ConnectionStrings:foundryProject"] = connectionString,
+                });
+            }
+        });
     }
 }
