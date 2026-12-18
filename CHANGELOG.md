@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Fixed the Continuous Delivery workflow so GitVersion setup uses the
+  compatible 7.0.x release.
 - Updated vulnerable npm dependency graphs and removed stale subproject entries
   from the root lockfile. Kept the npm and pnpm tooling lockfiles in sync.
 - Pinned pnpm 10.34.10 in the package manifests so local installs honor the
