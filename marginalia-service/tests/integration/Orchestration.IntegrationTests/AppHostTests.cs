@@ -82,16 +82,23 @@ public class AppHostTests
 
     [TestMethod]
     [TestCategory("Unit")]
-    public async Task ResourceDependencies_ShouldPreserveFoundryAccessAndStartupOrder()
+    [DataRow(null)]
+    [DataRow("")]
+    [DataRow("   ")]
+    public async Task ResourceDependencies_ShouldPreserveFoundryAccessAndStartupOrder(string? connectionString)
     {
+        string[] args = connectionString is null ? [] : [$"--ConnectionStrings:foundryProject={connectionString}"];
         var builder = await DistributedApplicationTestingBuilder
-            .CreateAsync<Projects.Marginalia_AppHost>();
+            .CreateAsync<Projects.Marginalia_AppHost>(args);
 
         await using var app = await builder.BuildAsync();
         var model = app.Services.GetRequiredService<DistributedApplicationModel>();
         var api = model.Resources.Single(resource => resource.Name == "api");
         var frontend = model.Resources.Single(resource => resource.Name == "frontend");
 
+        model.Resources.Should().Contain(resource => resource.Name == "foundryProject");
+        model.Resources.Should().Contain(resource => resource.Name == "reviewer");
+        model.Resources.OfType<ParameterResource>().Should().NotContain(resource => resource.Name == "foundryProject");
         api.Annotations.OfType<ResourceRelationshipAnnotation>()
             .Where(relationship => relationship.Type == "Reference")
             .Select(relationship => relationship.Resource.Name)
