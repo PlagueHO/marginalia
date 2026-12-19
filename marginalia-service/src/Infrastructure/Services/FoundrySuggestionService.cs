@@ -101,8 +101,8 @@ public sealed class FoundrySuggestionService : ISuggestionService
         // and the target paragraph for analysis.
         var allParagraphs = new List<Paragraph>(contextParagraphs) { targetParagraph };
 
-        var systemPrompt = BuildSystemPrompt(userGuidance);
-        var userPrompt = BuildParagraphAnalysisUserPrompt(targetParagraph, contextParagraphs);
+        var systemPrompt = BuildSystemPrompt();
+        var userPrompt = BuildParagraphAnalysisUserPrompt(targetParagraph, contextParagraphs, userGuidance);
 
         var messages = new List<ChatMessage>
         {
@@ -130,8 +130,8 @@ public sealed class FoundrySuggestionService : ISuggestionService
         string? userGuidance,
         CancellationToken cancellationToken)
     {
-        var systemPrompt = BuildSystemPrompt(userGuidance);
-        var userPrompt = BuildChunkUserPrompt(chunkParagraphs, contextParagraphs);
+        var systemPrompt = BuildSystemPrompt();
+        var userPrompt = BuildChunkUserPrompt(chunkParagraphs, contextParagraphs, userGuidance);
 
         var messages = new List<ChatMessage>
         {
@@ -354,7 +354,7 @@ public sealed class FoundrySuggestionService : ISuggestionService
         }
     }
 
-    private static string BuildSystemPrompt(string? userGuidance)
+    internal static string BuildSystemPrompt()
     {
         var sb = new StringBuilder();
         sb.AppendLine("You are an expert editorial assistant for long-form non-fiction manuscripts.");
@@ -365,6 +365,12 @@ public sealed class FoundrySuggestionService : ISuggestionService
         sb.AppendLine("- AI-like or generic writing that lacks the author's voice");
         sb.AppendLine("- Repetitive or awkward sentence structures");
         sb.AppendLine("- Areas where additional narrative detail would be beneficial");
+        sb.AppendLine();
+        sb.AppendLine("FACT-PRESERVING CONSTRAINTS:");
+        sb.AppendLine("- Improve the prose using only facts, relationships, and meaning supported by the source text.");
+        sb.AppendLine("- Do not add unsupported events, timing, frequency, causes, locations, quotations, sensory details, or historical claims.");
+        sb.AppendLine("- Do not add narrative detail that is not directly supported by the source.");
+        sb.AppendLine("- Preserve the author's meaning; author guidance changes style, not facts.");
         sb.AppendLine();
         sb.AppendLine("For each issue, provide:");
         sb.AppendLine("- paragraphNumber: the 1-based number of the paragraph (as labeled in the input)");
@@ -377,21 +383,17 @@ public sealed class FoundrySuggestionService : ISuggestionService
         sb.AppendLine("- Do NOT produce suggestions for paragraphs marked as CONTEXT ONLY.");
         sb.AppendLine("- The proposedChange must be the complete replacement text for the whole paragraph.");
 
-        if (!string.IsNullOrWhiteSpace(userGuidance))
-        {
-            sb.AppendLine();
-            sb.AppendLine($"Additional author guidance: {userGuidance}");
-        }
-
         return sb.ToString();
     }
 
-    private static string BuildChunkUserPrompt(
+    internal static string BuildChunkUserPrompt(
         IReadOnlyList<(Paragraph Paragraph, int GlobalIndex)> chunkParagraphs,
-        IReadOnlyList<Paragraph> contextParagraphs)
+        IReadOnlyList<Paragraph> contextParagraphs,
+        string? userGuidance)
     {
         var sb = new StringBuilder();
         sb.AppendLine("Analyze the following paragraphs and return suggestions as JSON.");
+        AppendAuthorGuidance(sb, userGuidance);
 
         if (contextParagraphs.Count > 0)
         {
@@ -418,12 +420,14 @@ public sealed class FoundrySuggestionService : ISuggestionService
         return sb.ToString();
     }
 
-    private static string BuildParagraphAnalysisUserPrompt(
+    internal static string BuildParagraphAnalysisUserPrompt(
         Paragraph targetParagraph,
-        IReadOnlyList<Paragraph> contextParagraphs)
+        IReadOnlyList<Paragraph> contextParagraphs,
+        string? userGuidance)
     {
         var sb = new StringBuilder();
         sb.AppendLine("Analyze the following paragraph and return suggestions as JSON.");
+        AppendAuthorGuidance(sb, userGuidance);
 
         if (contextParagraphs.Count > 0)
         {
@@ -444,6 +448,19 @@ public sealed class FoundrySuggestionService : ISuggestionService
         sb.AppendLine(targetParagraph.Text);
 
         return sb.ToString();
+    }
+
+    private static void AppendAuthorGuidance(StringBuilder sb, string? userGuidance)
+    {
+        if (string.IsNullOrWhiteSpace(userGuidance))
+        {
+            return;
+        }
+
+        sb.AppendLine();
+        sb.AppendLine("Author guidance:");
+        sb.AppendLine(userGuidance);
+        sb.AppendLine("Apply this guidance only to style and expression. It does not add permission to change facts.");
     }
 
     private List<Suggestion> ParseSuggestionsFromContent(
