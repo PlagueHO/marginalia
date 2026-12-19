@@ -8,15 +8,14 @@ Get Marginalia running locally using .NET Aspire. Aspire orchestrates all servic
 
 ### .NET SDKs
 
-Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
-selected by `marginalia-service/global.json`. Also install the
-[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), which supplies
-the .NET 10 and ASP.NET Core runtimes used by the application.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+selected by `marginalia-service/global.json`. The SDK supplies the .NET 10 and
+ASP.NET Core runtimes used by the application.
 
 ```bash
 dotnet --list-sdks
 dotnet --list-runtimes
-# Expected: SDK 11.0.100 or a compatible feature release, plus .NET 10 runtimes.
+# Expected: SDK 10.0.403 or a compatible feature release, plus .NET 10 runtimes.
 ```
 
 ### Aspire CLI

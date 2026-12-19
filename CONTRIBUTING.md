@@ -11,7 +11,7 @@ Use these defaults when setting up your environment:
 
 * Node.js 22 LTS
 * pnpm 10+
-* .NET 11 SDK selected by `marginalia-service/global.json`, plus the .NET 10 SDK for application runtimes
+* .NET 10 SDK selected by `marginalia-service/global.json`, plus the .NET 10 runtime
 * [Aspire CLI 17.0.2](https://aspire.dev/get-started/install-cli/)
 * Docker Desktop
 
