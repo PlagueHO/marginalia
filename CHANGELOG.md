@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Aligned the API container, SDK, development environment, and package versions
+  with .NET 10 to allow the application to start with the Microsoft.NETCore.App
+  10.0.0 runtime.
 - Fixed the Continuous Delivery workflow so GitVersion setup uses the
   compatible 7.0.x release.
 - Updated vulnerable npm dependency graphs and removed stale subproject entries

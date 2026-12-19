@@ -34,7 +34,7 @@ For full setup instructions, see [docs/QUICKSTART-LOCAL.md](docs/QUICKSTART-LOCA
 
 ### Prerequisites
 
-- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) for `marginalia-service/global.json`, plus the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for the application runtime
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for `marginalia-service/global.json` and the application runtime
 - [Node.js 22+](https://nodejs.org/) and [pnpm](https://pnpm.io/installation)
 - [Aspire CLI 17.0.2](https://aspire.dev/get-started/install-cli/) with its orchestration bundle. The legacy Aspire workload is not required.
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Linux containers running for the local Cosmos DB emulator
