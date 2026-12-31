@@ -3,7 +3,7 @@
   "isRoot": true,
   "tools": {
     "microsoft.extensions.ai.evaluation.console": {
-      "version": "10.11.1",
+      "version": "11.1.0",
       "commands": [
         "aieval"
       ],
