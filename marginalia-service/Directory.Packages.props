@@ -32,10 +32,10 @@
     <!-- Azure / AI (Aspire client integrations) -->
     <PackageVersion Include="Aspire.Azure.AI.Extensions.OpenAI" Version="17.0.2-preview.1.26615.6" />
     <PackageVersion Include="Azure.Identity" Version="1.21.0" />
-    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="10.11.1" />
-    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation" Version="10.11.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="11.1.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation" Version="11.1.0" />
     <PackageVersion Include="Microsoft.Extensions.AI.Evaluation.Quality" Version="10.11.1" />
-    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation.Reporting" Version="10.11.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation.Reporting" Version="11.1.0" />
     <!-- Testing -->
     <PackageVersion Include="MSTest" Version="4.1.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
