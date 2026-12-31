@@ -13,8 +13,8 @@
     <!-- CLI -->
     <PackageVersion Include="System.CommandLine" Version="2.0.15" />
     <!-- HTTP -->
-    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="11.0.1" />
     <!-- Aspire -->
     <PackageVersion Include="MessagePack" Version="2.5.307" />
     <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.2" />
